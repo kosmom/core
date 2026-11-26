@@ -221,11 +221,11 @@ class max_api {
      * @param array $commands [['name' => 'start', 'description' => 'Start'], ...]
      */
     static function setMyCommands($commands){
-        return self::patchBot(array('commands'=>$commands));
+        return self::request('PATCH', 'me/commands', array(), array('commands' => $commands));
     }
 
     static function deleteMyCommands(){
-        return self::patchBot(array('commands'=>array()));
+        return self::setMyCommands(array());
     }
     
     /**
