@@ -26,7 +26,7 @@ class db_oracle{
 		return '"'.$object.'"';
 	}
 	
-	private function charset_mastmach(){
+	private function charset_mistmach(){
 		if (isset($this->data['charset']))return $this->data['charset'];
 		switch (\strtoupper(\c\core::$charset)){
 			case \c\core::UTF8:return 'UTF8';
@@ -50,7 +50,7 @@ class db_oracle{
 	}
 
 	function connect(){
-		$this->connect=@$this->data['persistent']?\oci_pconnect($this->data['login'],$this->data['password'],$this->data['host'],$this->charset_mastmach()):\oci_connect($this->data['login'],$this->data['password'],$this->data['host'],$this->charset_mastmach());
+		$this->connect=@$this->data['persistent']?\oci_pconnect($this->data['login'],$this->data['password'],$this->data['host'],$this->charset_mistmach()):\oci_connect($this->data['login'],$this->data['password'],$this->data['host'],$this->charset_mistmach());
 		if (!$this->connect){
 			$error=\oci_error();
 			if (\c\core::$debug)\c\debug::trace('Oracle connection error: '.$error['message'],\c\error::ERROR);
@@ -70,7 +70,7 @@ class db_oracle{
 
 	function execute($sql,$bind=array(),$mode='e'){
 		if (\c\core::$debug){
-			@\c\core::$data['stat']['db_queryes']++;
+			@\c\core::$data['stat']['db_queries']++;
 			\c\debug::group('Oracle query');
 			if (\ltrim($sql)!=$sql){
 				\c\debug::trace('clear whitespaces at begin of query for correct work. Autocorrect in debug mode',\c\error::ERROR);
@@ -191,7 +191,7 @@ class db_oracle{
 	}
 	function massExecute($sql,$begin_sql,$repeat_sql,$end_sql,$binds=array()){
 		if (\c\core::$debug){
-			@\c\core::$data['stat']['db_queryes']++;
+			@\c\core::$data['stat']['db_queries']++;
 			\c\debug::group('Oracle query');
 			if (\ltrim($sql)!=$sql){
 				\c\debug::trace('clear whitespaces at begin of query for correct work. Autocorrect in debug mode',\c\error::ERROR);
@@ -248,7 +248,7 @@ class db_oracle{
 	
 	function execute_ref($sql,&$bind,$assoc=false){
 		if (\c\core::$debug){
-			\c\core::$data['stat']['db_queryes']++;
+			\c\core::$data['stat']['db_queries']++;
 			\c\debug::group('Oracle query');
 			if (\ltrim($sql)!=$sql){
 				\c\debug::trace('clear whitespaces at begin of query for correct work. Autocorrect in debug mode',\c\error::ERROR);
@@ -382,7 +382,7 @@ class db_oracle{
 	}
 	function query($sql,$bind){
 		if (\c\core::$debug){
-			\c\core::$data['stat']['db_queryes']++;
+			\c\core::$data['stat']['db_queries']++;
 			\c\debug::group('Oracle query');
 			if (\ltrim($sql)!=$sql){
 				\c\debug::trace('clear whitespaces at begin of query for correct work. Autocorrect in debug mode',\c\error::ERROR);

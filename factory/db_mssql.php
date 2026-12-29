@@ -46,7 +46,7 @@ class db_mssql{
 	}
 	function execute($sql,$bind=array(),$mode='e'){
 		if (\c\core::$debug){
-			\c\core::$data['stat']['db_queryes']++;
+			\c\core::$data['stat']['db_queries']++;
 			\c\debug::group('MsSQL query');
 			if (\ltrim($sql)!=$sql){
 				\c\debug::trace('clear whitespaces at begin of query for correct work. Autocorrect in debug mode',\c\error::ERROR);

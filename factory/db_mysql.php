@@ -28,7 +28,7 @@ class db_mysql{
 	function wrapper($object){
 		return '`'.$object.'`';
 	}
-	private function charset_mastmach(){
+	private function charset_mistmach(){
 		if (isset($this->data['charset']))return $this->data['charset'];
 		switch (\strtoupper(\c\core::$charset)){
 			case \c\core::UTF8:return 'utf8';
@@ -50,7 +50,7 @@ class db_mysql{
 			\c\debug::dir($out);
 			\c\debug::groupEnd();
 		}
-		\mysqli_query($this->connect,'set names '.$this->charset_mastmach());
+		\mysqli_query($this->connect,'set names '.$this->charset_mistmach());
 	}
 	function disconnect(){
 		\mysqli_close($this->connect);
@@ -77,7 +77,7 @@ class db_mysql{
 	}
 	function execute_assoc($sql,$bind=array(),$mode='ea'){
 		if (\c\core::$debug){
-			@\c\core::$data['stat']['db_queryes']++;
+			@\c\core::$data['stat']['db_queries']++;
 			\c\debug::group('MySQL query');
 			if (\ltrim($sql)!=$sql){
 				\c\debug::trace('clear whitespaces at begin of query for correct work. Autocorrect in debug mode',\c\error::ERROR);

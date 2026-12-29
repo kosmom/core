@@ -26,7 +26,7 @@ class db_sqlsrv{
 	function wrapper($object){
 		return '`'.$object.'`';
 	}
-	private function charset_mastmach(){
+	private function charset_mistmach(){
 		if (isset($this->data['charset']))return $this->data['charset'];
 		switch (\strtoupper(\c\core::$charset)){
 			case \c\core::UTF8:return 'UTF-8';
@@ -36,7 +36,7 @@ class db_sqlsrv{
 
 	function connect(){
 		$options=array('ReturnDatesAsStrings'=>true,'TrustServerCertificate'=>true,'Database'=>$this->data['name'],"UID"=>$this->data['login'],"PWD"=>$this->data['password']);
-		if ($this->data['charset'])$options['CharacterSet']=$this->charset_mastmach();
+		if ($this->data['charset'])$options['CharacterSet']=$this->charset_mistmach();
 		@$this->connect=\sqlsrv_connect($this->data['host'],$options);
 		if (!$this->connect)throw new \Exception('Sqlsrv connection error '.\print_r(\sqlsrv_errors(),true));
 		if (\c\core::$debug){
@@ -69,7 +69,7 @@ class db_sqlsrv{
 	}
 	function execute_assoc($sql,$bind=array(),$mode='ea'){
 		if (\c\core::$debug){
-			@\c\core::$data['stat']['db_queryes']++;
+			@\c\core::$data['stat']['db_queries']++;
 			\c\debug::group('SQLSrv query');
 			if (\ltrim($sql)!=$sql){
 				\c\debug::trace('clear whitespaces at begin of query for correct work. Autocorrect in debug mode',\c\error::ERROR);
