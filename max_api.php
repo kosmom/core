@@ -238,7 +238,7 @@ class max_api {
      * @return array
      */
     static function sendMessage($chat_id,$text,$attachments=null,$disable_link_preview=false,$notify=true,$reply_to_message_id=null){
-        $params=\is_array($char_id)?$chat_id:array('chat_id'=>$chat_id);
+        $params=\is_array($chat_id)?$chat_id:array('chat_id'=>$chat_id);
         $data=array('text'=>input::iconv($text,true));
         if (self::$parse_mode)$data['format']=self::$parse_mode;
         if ($disable_link_preview)$data['disable_link_preview']=true;
